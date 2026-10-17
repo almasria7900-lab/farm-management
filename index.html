@@ -559,6 +559,10 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           <span>التقارير</span>
         </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5" data-page="ai">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          <span>مساعد الذكاء الاصطناعي</span>
+        </a>
         <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5" data-page="settings">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>الإعدادات</span>
@@ -600,7 +604,9 @@
       <div class="p-6">
         <!-- ==================== DASHBOARD ==================== -->
         <div id="page-dashboard" class="page active">
-          <h2 class="text-2xl font-extrabold mb-6 text-teal-900">لوحة التحكم</h2>
+          <h2 class="text-2xl font-extrabold mb-2 text-teal-900">مركز دعم القرار</h2>
+          <p class="text-sm text-gray-600 mb-4">ماذا يحدث؟ لماذا؟ كم التكلفة؟ ما القرار الأفضل؟ — مدعوم بتحليل البيانات والذكاء الاصطناعي</p>
+          <div id="decisionCenter" class="mb-4"></div>
           <div id="dashboardVaccineAlerts" class="mb-4"></div>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="statsGrid">
             <!-- Stats filled by JS -->
@@ -913,11 +919,13 @@
 
         <!-- ==================== NUTRITION ==================== -->
         <div id="page-nutrition" class="page">
-          <h2 class="text-2xl font-extrabold text-teal-900 mb-4">التغذية وتصنيع الأعلاف</h2>
+          <h2 class="text-2xl font-extrabold text-teal-900 mb-2">التغذية ودعم القرار</h2>
+          <p class="text-sm text-gray-600 mb-4">ليس مجرد حساب تركيبة — بل تحليل غذائي واقتصادي وتنبيهات مبكرة لاتخاذ قرار أدق</p>
           <div class="flex gap-2 mb-4 overflow-x-auto">
-            <button class="tab-btn active" data-nut-tab="programs" onclick="switchNutTab('programs')">برامج التغذية</button>
+            <button class="tab-btn active" data-nut-tab="decision" onclick="switchNutTab('decision')">دعم القرار</button>
+            <button class="tab-btn" data-nut-tab="rations" onclick="switchNutTab('rations')">تحليل العلائق</button>
+            <button class="tab-btn" data-nut-tab="programs" onclick="switchNutTab('programs')">برامج التغذية</button>
             <button class="tab-btn" data-nut-tab="daily" onclick="switchNutTab('daily')">الاستهلاك اليومي</button>
-            <button class="tab-btn" data-nut-tab="rations" onclick="switchNutTab('rations')">معادلات خلط العلائق</button>
             <button class="tab-btn" data-nut-tab="weaning" onclick="switchNutTab('weaning')">الرضاعة والفطام</button>
           </div>
           <div id="nutritionContent"></div>
@@ -1012,6 +1020,53 @@
               </div>
               <div id="inventoryReport" class="table-wrap"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- ==================== AI ASSISTANT ==================== -->
+        <div id="page-ai" class="page">
+          <h2 class="text-2xl font-extrabold text-teal-900 mb-2">مساعد الذكاء الاصطناعي</h2>
+          <p class="text-sm text-gray-600 mb-4">يحلل بيانات مزرعتك ويقترح قرارات — لا يستبدل المختص بل يدعمه</p>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+            <div class="card p-4 lg:col-span-1">
+              <h3 class="font-bold mb-3">إعدادات الذكاء الاصطناعي</h3>
+              <div class="form-group">
+                <label>مفتاح API (اختياري — OpenAI أو متوافق)</label>
+                <input type="password" id="ai_apiKey" placeholder="sk-... اتركه فارغاً للتحليل المحلي" />
+              </div>
+              <div class="form-group">
+                <label>رابط API (اختياري)</label>
+                <input type="text" id="ai_apiUrl" placeholder="https://api.openai.com/v1/chat/completions" />
+              </div>
+              <div class="form-group">
+                <label>اسم النموذج</label>
+                <input type="text" id="ai_model" placeholder="gpt-4o-mini" value="gpt-4o-mini" />
+              </div>
+              <button class="btn btn-outline btn-sm w-full" onclick="saveAiSettings()">حفظ إعدادات AI</button>
+              <p class="text-xs text-gray-500 mt-2">بدون مفتاح يعمل <strong>المحرك المحلي الذكي</strong> على بيانات المزرعة فوراً. مع المفتاح يُرسل ملخص مشفّر للتحليل الأعمق.</p>
+            </div>
+            <div class="card p-4 lg:col-span-2">
+              <h3 class="font-bold mb-3">اسأل عن مزرعتك</h3>
+              <div class="flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-primary btn-sm" onclick="askAI('قدّم تقييماً شاملاً لأداء المزرعة')">🏆 تقييم شامل</button>
+                <button class="btn btn-outline btn-sm" onclick="askAI('ما أهم المخاطر الآن في المزرعة؟')">المخاطر</button>
+                <button class="btn btn-outline btn-sm" onclick="askAI('كيف أحسّن ربحية التغذية؟')">ربحية التغذية</button>
+                <button class="btn btn-outline btn-sm" onclick="askAI('ما حالة الإنتاج والصحة؟')">إنتاج وصحة</button>
+                <button class="btn btn-outline btn-sm" onclick="askAI('ما القرارات والحلول العاجلة هذا الأسبوع؟')">قرارات وحلول</button>
+                <button class="btn btn-outline btn-sm" onclick="askAI('أعطني نصائح عملية لتحسين الإدارة')">نصائح</button>
+              </div>
+              <div class="form-group">
+                <label>سؤالك</label>
+                <textarea id="ai_question" rows="2" placeholder="مثال: هل تكلفة الأعلاف مرتفعة مقارنة بالإنتاج؟"></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="askAI()">تحليل وإجابة</button>
+              <div id="aiAnswer" class="mt-4 p-4 bg-teal-50 rounded-xl text-sm leading-relaxed min-h-[120px] whitespace-pre-wrap">اضغط أحد الأزرار أو اكتب سؤالاً...</div>
+            </div>
+          </div>
+          <div class="card p-4">
+            <h3 class="font-bold mb-3">تقرير دعم القرار الشامل (تلقائي من البيانات)</h3>
+            <div id="aiFullReport" class="text-sm"></div>
+            <button class="btn btn-outline btn-sm mt-3" onclick="renderFullDecisionReport()">تحديث التقرير</button>
           </div>
         </div>
 
@@ -1898,10 +1953,11 @@
       else if (page === 'health') renderHealth();
       else if (page === 'vaccines') { initVaccineQuick(); switchVacTab('vaccines'); renderVaccineAlerts(); }
       else if (page === 'reproduction') { switchReproTab('estrus'); }
-      else if (page === 'nutrition') { switchNutTab('programs'); }
+      else if (page === 'nutrition') { switchNutTab('decision'); }
       else if (page === 'warehouse') { renderWarehouse(); }
       else if (page === 'mortality') { renderMortality(); }
       else if (page === 'finance') { switchFinTab('expenses'); renderFinanceStats(); }
+      else if (page === 'ai') { loadAiSettings(); renderFullDecisionReport(); }
       else if (page === 'settings') {
         const cu = document.getElementById('currentUsername');
         if (cu) cu.textContent = (db.auth && db.auth.username) || 'admin';
@@ -2773,21 +2829,23 @@
     function switchNutTab(tab) {
       document.querySelectorAll('[data-nut-tab]').forEach(b => b.classList.toggle('active', b.dataset.nutTab === tab));
       const el = document.getElementById('nutritionContent');
-      if (tab === 'programs') {
+      if (tab === 'decision') {
+        el.innerHTML = renderNutritionDecisionPanel();
+      } else if (tab === 'programs') {
         el.innerHTML = `
           <div class="card p-4 mb-4">
-            <h3 class="font-bold mb-3">إضافة برنامج تغذية حسب الفئة</h3>
+            <h3 class="font-bold mb-3">برنامج تغذية حسب الفئة الإنتاجية</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
-              <div class="form-group mb-0"><label>اسم البرنامج</label><input type="text" id="fp_name" placeholder="مثال: رضاعة 0-30 يوم" /></div>
-              <div class="form-group mb-0"><label>الفئة العمرية/الإنتاجية</label>
+              <div class="form-group mb-0"><label>اسم البرنامج</label><input type="text" id="fp_name" placeholder="مثال: تسمين 3-6 أشهر" /></div>
+              <div class="form-group mb-0"><label>الفئة</label>
                 <select id="fp_category">
                   <option value="suckling">رضيع</option><option value="weaned">مفطوم</option>
                   <option value="fattening">تسمين</option><option value="milking">حالب</option>
                   <option value="dry">جاف</option><option value="pregnant">عشار</option>
                 </select>
               </div>
-              <div class="form-group mb-0"><label>الكمية اليومية (كجم/رأس)</label><input type="number" step="0.1" id="fp_qty" /></div>
-              <div class="form-group mb-0"><label>مكونات العليقة</label><input type="text" id="fp_ingredients" placeholder="شعير 40% + تبن 30%..." /></div>
+              <div class="form-group mb-0"><label>كجم/رأس/يوم</label><input type="number" step="0.1" id="fp_qty" /></div>
+              <div class="form-group mb-0"><label>المكونات</label><input type="text" id="fp_ingredients" placeholder="شعير 40% + تبن 30%..." /></div>
             </div>
             <button class="btn btn-primary btn-sm mt-3" onclick="saveFeedProgram()">حفظ البرنامج</button>
           </div>
@@ -2796,12 +2854,12 @@
       } else if (tab === 'daily') {
         el.innerHTML = `
           <div class="card p-4 mb-4">
-            <h3 class="font-bold mb-3">تسجيل استهلاك يومي</h3>
+            <h3 class="font-bold mb-3">الاستهلاك اليومي — ذاكرة التكلفة والأداء</h3>
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3 items-end">
               <div class="form-group mb-0"><label>التاريخ</label><input type="date" id="df_date" /></div>
-              <div class="form-group mb-0"><label>المجموعة/الفئة</label><input type="text" id="df_group" placeholder="حظيرة 1 / تسمين" /></div>
+              <div class="form-group mb-0"><label>المجموعة</label><input type="text" id="df_group" placeholder="حظيرة / فئة" /></div>
               <div class="form-group mb-0"><label>نوع العلف</label><select id="df_feedType">${FEED_CATEGORIES.map(f=>'<option>'+f+'</option>').join('')}</select></div>
-              <div class="form-group mb-0"><label>الكمية المستهلكة (كجم)</label><input type="number" step="0.1" id="df_qty" /></div>
+              <div class="form-group mb-0"><label>الكمية (كجم)</label><input type="number" step="0.1" id="df_qty" /></div>
               <div class="form-group mb-0"><label>التكلفة</label><input type="number" step="0.01" id="df_cost" /></div>
             </div>
             <button class="btn btn-primary btn-sm mt-3" onclick="saveDailyFeed()">حفظ</button>
@@ -2812,34 +2870,37 @@
       } else if (tab === 'rations') {
         el.innerHTML = `
           <div class="card p-4 mb-4">
-            <h3 class="font-bold mb-3">معادلة خلط عليقة</h3>
-            <p class="text-sm text-gray-600 mb-3">احسب تركيبة العليقة للحصول على أفضل معدل تحويل بأقل تكلفة</p>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <h3 class="font-bold mb-2">تحليل عليقة — غذائي + اقتصادي</h3>
+            <p class="text-sm text-gray-600 mb-3">أدخل النسب والأسعار والقيم الغذائية التقريبية لكل خامة لتحصل على تكلفة الكيلو ووحدة البروتين/الطاقة ونقاط القوة والضعف</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
               <div class="form-group mb-0"><label>اسم العليقة</label><input type="text" id="ra_name" /></div>
               <div class="form-group mb-0"><label>للفئة</label>
-                <select id="ra_for"><option value="fattening">تسمين</option><option value="milking">حالب</option><option value="suckling">رضيع</option><option value="pregnant">عشار</option></select>
+                <select id="ra_for"><option value="fattening">تسمين</option><option value="milking">حالب</option><option value="suckling">رضيع</option><option value="pregnant">عشار</option><option value="dry">جاف</option></select>
               </div>
-              <div class="form-group mb-0"><label>الكمية الإجمالية (كجم)</label><input type="number" id="ra_total" value="100" /></div>
+              <div class="form-group mb-0"><label>الكمية (كجم)</label><input type="number" id="ra_total" value="100" /></div>
+              <div class="form-group mb-0"><label>هدف بروتين %</label><input type="number" step="0.1" id="ra_targetCP" placeholder="مثال: 16" /></div>
             </div>
-            <div class="mt-3">
-              <p class="font-bold text-sm mb-2">المكونات (نسبة %)</p>
-              <div class="grid grid-cols-3 gap-2 mb-2"><input type="text" id="ra_i1n" placeholder="مكون 1" /><input type="number" id="ra_i1p" placeholder="%" /><input type="number" id="ra_i1c" placeholder="سعر/كجم" /></div>
-              <div class="grid grid-cols-3 gap-2 mb-2"><input type="text" id="ra_i2n" placeholder="مكون 2" /><input type="number" id="ra_i2p" placeholder="%" /><input type="number" id="ra_i2c" placeholder="سعر/كجم" /></div>
-              <div class="grid grid-cols-3 gap-2 mb-2"><input type="text" id="ra_i3n" placeholder="مكون 3" /><input type="number" id="ra_i3p" placeholder="%" /><input type="number" id="ra_i3c" placeholder="سعر/كجم" /></div>
-              <div class="grid grid-cols-3 gap-2 mb-2"><input type="text" id="ra_i4n" placeholder="مكون 4" /><input type="number" id="ra_i4p" placeholder="%" /><input type="number" id="ra_i4c" placeholder="سعر/كجم" /></div>
+            <p class="font-bold text-sm mb-2">المكونات: الاسم | % | سعر/كجم | بروتين% | طاقة (ميجا كالوري/كجم)</p>
+            <div class="space-y-2 mb-3">
+              ${[1,2,3,4,5].map(i => `<div class="grid grid-cols-5 gap-2">
+                <input type="text" id="ra_i${i}n" placeholder="خامة ${i}" />
+                <input type="number" id="ra_i${i}p" placeholder="%" step="0.1" />
+                <input type="number" id="ra_i${i}c" placeholder="سعر" step="0.01" />
+                <input type="number" id="ra_i${i}cp" placeholder="CP%" step="0.1" />
+                <input type="number" id="ra_i${i}me" placeholder="ME" step="0.01" />
+              </div>`).join('')}
             </div>
-            <button class="btn btn-primary btn-sm mt-3" onclick="saveRation()">حفظ وحساب التكلفة</button>
-            <div id="rationResult" class="mt-3"></div>
+            <button class="btn btn-primary btn-sm" onclick="saveRation()">تحليل وحفظ</button>
+            <div id="rationResult" class="mt-4"></div>
           </div>
-          <div class="card p-5"><div id="rationsTable" class="table-wrap"></div></div>`;
+          <div class="card p-5"><h3 class="font-bold mb-3">العلائق المحفوظة ومقارنتها</h3><div id="rationsTable" class="table-wrap"></div></div>`;
         renderRations();
       } else if (tab === 'weaning') {
         el.innerHTML = `
           <div class="card p-4 mb-4">
-            <h3 class="font-bold mb-3">جدول الرضاعة والفطام</h3>
-            <p class="text-sm text-gray-600 mb-3">نظّم مراحل الرضاعة وكميات الحليب لكل عجل وجدول الفطام التدريجي</p>
+            <h3 class="font-bold mb-3">الرضاعة والفطام — أدق مرحلة حساسية</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
-              <div class="form-group mb-0"><label>رقم العجل/الرضيع</label><select id="we_animalId"></select></div>
+              <div class="form-group mb-0"><label>رقم العجل</label><select id="we_animalId"></select></div>
               <div class="form-group mb-0"><label>التاريخ</label><input type="date" id="we_date" /></div>
               <div class="form-group mb-0"><label>كمية الحليب (لتر)</label><input type="number" step="0.1" id="we_milkQty" /></div>
               <div class="form-group mb-0"><label>المرحلة</label>
@@ -2855,6 +2916,65 @@
         renderWeaning();
       }
     }
+
+    function renderNutritionDecisionPanel() {
+      if (!db.rations) db.rations = [];
+      if (!db.dailyFeed) db.dailyFeed = [];
+      if (!db.warehouse) db.warehouse = [];
+      const alerts = [];
+      // Low stock feeds
+      db.warehouse.filter(i => (i.type === 'علف' || (i.name||'').includes('علف')) && i.minStock > 0 && i.qty <= i.minStock)
+        .forEach(i => alerts.push({ level: 'danger', text: 'نفاد قريب لمخزون: ' + i.name + ' (رصيد ' + i.qty + ')' }));
+      // High cost rations vs average
+      if (db.rations.length >= 2) {
+        const avg = db.rations.reduce((s,r) => s + (r.costPerKg||0), 0) / db.rations.length;
+        db.rations.filter(r => r.costPerKg > avg * 1.15).forEach(r =>
+          alerts.push({ level: 'warn', text: 'عليقة مرتفعة التكلفة: ' + r.name + ' (' + r.costPerKg + '/كجم) أعلى من المتوسط' }));
+      }
+      // CP target miss
+      db.rations.filter(r => r.targetCP && r.cpPct && Math.abs(r.cpPct - r.targetCP) > 1.5).forEach(r =>
+        alerts.push({ level: 'warn', text: 'انحراف بروتين في «' + r.name + '»: المحقق ' + (r.cpPct||0).toFixed(1) + '% مقابل هدف ' + r.targetCP + '%' }));
+      // Feed cost last 30 days trend
+      const monthAgo = new Date(); monthAgo.setDate(monthAgo.getDate() - 30);
+      const recent = db.dailyFeed.filter(f => f.date && new Date(f.date) >= monthAgo);
+      const cost30 = recent.reduce((s,f) => s + (f.cost||0), 0);
+      const qty30 = recent.reduce((s,f) => s + (f.qty||0), 0);
+      const bestRation = [...db.rations].sort((a,b) => (a.costPerKg||999) - (b.costPerKg||999))[0];
+      const worstRation = [...db.rations].sort((a,b) => (b.costPerKg||0) - (a.costPerKg||0))[0];
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div class="stat-card card p-4"><p class="text-xs text-gray-500">تكلفة أعلاف 30 يوم</p><p class="text-2xl font-extrabold text-teal-800">${cost30.toLocaleString('ar-EG')}</p>
+            <p class="text-xs text-gray-500 mt-1">كمية: ${qty30.toFixed(0)} كجم ${qty30? '— متوسط '+(cost30/qty30).toFixed(2)+'/كجم':''}</p></div>
+          <div class="stat-card card p-4"><p class="text-xs text-gray-500">أرخص عليقة محفوظة</p><p class="text-lg font-bold text-green-700">${bestRation ? bestRation.name + ' — ' + bestRation.costPerKg + '/كجم' : '—'}</p></div>
+          <div class="stat-card card p-4"><p class="text-xs text-gray-500">أعلى عليقة تكلفة</p><p class="text-lg font-bold text-amber-700">${worstRation && db.rations.length>1 ? worstRation.name + ' — ' + worstRation.costPerKg + '/كجم' : '—'}</p></div>
+        </div>
+        <div class="card p-4 mb-4 ${alerts.length ? 'border-2 border-amber-400 bg-amber-50' : ''}">
+          <h3 class="font-bold mb-2">${alerts.length ? '⚠️ تنبيهات تحتاج قرار' : '✓ لا توجد تنبيهات حالية'}</h3>
+          ${alerts.length ? '<ul class="space-y-2 text-sm">' + alerts.map(a =>
+            '<li class="p-2 rounded-lg '+(a.level==='danger'?'bg-red-100 text-red-800':'bg-white')+'">• '+a.text+'</li>').join('') + '</ul>'
+            : '<p class="text-sm text-gray-600">عند وجود انحراف بروتين أو ارتفاع تكلفة أو نفاد خامات ستظهر هنا تلقائياً</p>'}
+        </div>
+        <div class="card p-4 mb-4">
+          <h3 class="font-bold mb-2">أسئلة الإدارة (ماذا؟ لماذا؟ كم التكلفة؟ ما البديل؟)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div class="p-3 bg-teal-50 rounded-lg"><strong>ماذا يحدث؟</strong><p class="text-gray-600 mt-1">عدد العلائق: ${db.rations.length} — برامج تغذية: ${(db.feedPrograms||[]).length} — سجلات استهلاك: ${db.dailyFeed.length}</p></div>
+            <div class="p-3 bg-teal-50 rounded-lg"><strong>كم تكلف التغذية؟</strong><p class="text-gray-600 mt-1">آخر 30 يوم: ${cost30.toLocaleString('ar-EG')} ${qty30? 'بمعدل '+(cost30/qty30).toFixed(2)+' لكل كجم':''}</p></div>
+            <div class="p-3 bg-teal-50 rounded-lg"><strong>أين يمكن التوفير؟</strong><p class="text-gray-600 mt-1">${worstRation && bestRation && worstRation.id !== bestRation.id ? 'الفرق بين أغلى وأرخص عليقة: '+((worstRation.costPerKg||0)-(bestRation.costPerKg||0)).toFixed(2)+'/كجم — راجع استبدال الخامات' : 'احفظ أكثر من عليقة للمقارنة'}</p></div>
+            <div class="p-3 bg-teal-50 rounded-lg"><strong>هل البيانات كافية؟</strong><p class="text-gray-600 mt-1">${db.dailyFeed.length < 7 ? 'سجّل الاستهلاك اليومي لأسبوع على الأقل لبناء ذاكرة تكلفة' : 'لديك سجل استهلاك يمكن البناء عليه للمقارنة الشهرية'}</p></div>
+          </div>
+        </div>
+        <div class="card p-4">
+          <h3 class="font-bold mb-2">مبادئ النظام</h3>
+          <ul class="text-sm text-gray-700 space-y-1 list-disc pr-5">
+            <li>التركيبة ليست نسبة بروتين فقط — بل بروتين + طاقة + تكلفة + مرحلة إنتاجية</li>
+            <li>الخامة الأرخص سعراً قد تكون أغلى فعلياً إذا انخفضت قيمتها الغذائية</li>
+            <li>اكتشاف الانحراف مبكراً أرخص من علاج نتائج الخسارة لاحقاً</li>
+            <li>البيانات المتراكمة هي ذاكرة المزرعة — قارن دائماً المخطط بالفعلي</li>
+          </ul>
+        </div>`;
+    }
+
     function saveFeedProgram() {
       const name = document.getElementById('fp_name').value.trim();
       if (!name) { toast('أدخل اسم البرنامج', 'error'); return; }
@@ -2889,27 +3009,76 @@
     function saveRation() {
       const name = document.getElementById('ra_name').value.trim();
       if (!name) { toast('أدخل اسم العليقة', 'error'); return; }
-      const ingredients = []; let totalPct = 0, costPerKg = 0;
-      for (let i = 1; i <= 4; i++) {
-        const n = document.getElementById('ra_i'+i+'n').value.trim();
-        const p = parseFloat(document.getElementById('ra_i'+i+'p').value)||0;
-        const c = parseFloat(document.getElementById('ra_i'+i+'c').value)||0;
-        if (n && p) { ingredients.push({name:n,pct:p,cost:c}); totalPct += p; costPerKg += (p/100)*c; }
+      const ingredients = [];
+      let totalPct = 0, costPerKg = 0, cpPct = 0, meVal = 0;
+      for (let i = 1; i <= 5; i++) {
+        const nEl = document.getElementById('ra_i'+i+'n');
+        if (!nEl) continue;
+        const n = nEl.value.trim();
+        const p = parseFloat(document.getElementById('ra_i'+i+'p').value) || 0;
+        const c = parseFloat(document.getElementById('ra_i'+i+'c').value) || 0;
+        const cp = parseFloat(document.getElementById('ra_i'+i+'cp').value) || 0;
+        const me = parseFloat(document.getElementById('ra_i'+i+'me').value) || 0;
+        if (n && p) {
+          ingredients.push({ name: n, pct: p, cost: c, cp, me });
+          totalPct += p;
+          costPerKg += (p / 100) * c;
+          cpPct += (p / 100) * cp;
+          meVal += (p / 100) * me;
+        }
       }
-      if (Math.abs(totalPct - 100) > 1) { toast('مجموع النسب يجب ≈ 100% (حالياً: '+totalPct+'%)', 'error'); return; }
-      const total = parseFloat(document.getElementById('ra_total').value)||100;
+      if (Math.abs(totalPct - 100) > 1) { toast('مجموع النسب يجب ≈ 100% (حالياً: ' + totalPct + '%)', 'error'); return; }
+      const total = parseFloat(document.getElementById('ra_total').value) || 100;
+      const targetCP = parseFloat(document.getElementById('ra_targetCP').value) || null;
+      const costPerCP = cpPct > 0 ? costPerKg / cpPct : null;
+      const costPerME = meVal > 0 ? costPerKg / meVal : null;
+      // Insights
+      const insights = [];
+      if (targetCP && Math.abs(cpPct - targetCP) > 1) {
+        insights.push(cpPct < targetCP
+          ? 'البروتين أقل من الهدف بـ ' + (targetCP - cpPct).toFixed(1) + '% — راجع مصدر بروتيني'
+          : 'البروتين أعلى من الهدف بـ ' + (cpPct - targetCP).toFixed(1) + '% — قد تكون هناك زيادة غير ضرورية في التكلفة');
+      }
+      const expensive = [...ingredients].sort((a,b) => (b.cost*b.pct) - (a.cost*a.pct))[0];
+      if (expensive) insights.push('أكبر مساهم في التكلفة: ' + expensive.name + ' (' + ((expensive.cost*expensive.pct/100)/costPerKg*100).toFixed(0) + '% من تكلفة الكيلو)');
+      const cheapHighCP = ingredients.filter(i => i.cp > 0).sort((a,b) => (a.cost/a.cp) - (b.cost/b.cp))[0];
+      if (cheapHighCP) insights.push('أفضل قيمة بروتين/سعر بين الخامات: ' + cheapHighCP.name);
       if (!db.rations) db.rations = [];
-      db.rations.push({ id: uid(), name, forCategory: document.getElementById('ra_for').value, totalKg: total, ingredients, costPerKg: Math.round(costPerKg*100)/100, totalCost: Math.round(costPerKg*total*100)/100 });
+      const rec = {
+        id: uid(), name,
+        forCategory: document.getElementById('ra_for').value,
+        totalKg: total, ingredients,
+        costPerKg: Math.round(costPerKg * 100) / 100,
+        totalCost: Math.round(costPerKg * total * 100) / 100,
+        cpPct: Math.round(cpPct * 100) / 100,
+        meVal: Math.round(meVal * 100) / 100,
+        targetCP, costPerCP: costPerCP ? Math.round(costPerCP * 100) / 100 : null,
+        costPerME: costPerME ? Math.round(costPerME * 100) / 100 : null,
+        insights
+      };
+      db.rations.push(rec);
       saveDB();
-      document.getElementById('rationResult').innerHTML = '<div class="p-3 bg-teal-50 rounded-lg"><p>تكلفة الكيلو: <strong>'+costPerKg.toFixed(2)+'</strong> | تكلفة '+total+' كجم: <strong>'+(costPerKg*total).toFixed(2)+'</strong></p></div>';
-      toast('تم حفظ العليقة', 'success'); renderRations();
+      document.getElementById('rationResult').innerHTML = `
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-3">
+          <div class="p-3 bg-teal-50 rounded-lg text-center"><p class="text-xs text-gray-500">تكلفة/كجم</p><p class="font-bold text-lg">${rec.costPerKg}</p></div>
+          <div class="p-3 bg-teal-50 rounded-lg text-center"><p class="text-xs text-gray-500">بروتين محقق %</p><p class="font-bold text-lg">${rec.cpPct}${targetCP ? ' / هدف '+targetCP : ''}</p></div>
+          <div class="p-3 bg-teal-50 rounded-lg text-center"><p class="text-xs text-gray-500">طاقة ME</p><p class="font-bold text-lg">${rec.meVal || '—'}</p></div>
+          <div class="p-3 bg-amber-50 rounded-lg text-center"><p class="text-xs text-gray-500">تكلفة وحدة بروتين</p><p class="font-bold text-lg">${rec.costPerCP != null ? rec.costPerCP : '—'}</p></div>
+        </div>
+        <div class="p-3 bg-white border border-teal-100 rounded-lg">
+          <p class="font-bold text-sm mb-1">تفسير القرار</p>
+          <ul class="text-sm text-gray-700 space-y-1">${insights.map(i => '<li>• '+i+'</li>').join('') || '<li>• أدخل قيم البروتين والطاقة للحصول على تحليل أعمق</li>'}</ul>
+          <p class="text-xs text-gray-500 mt-2">تكلفة ${total} كجم = <strong>${rec.totalCost}</strong> — هذا دعم قرار وليس بديلاً عن استشارة أخصائي التغذية</p>
+        </div>`;
+      toast('تم تحليل وحفظ العليقة', 'success');
+      renderRations();
     }
     function renderRations() {
       const el = document.getElementById('rationsTable'); if (!el) return;
       if (!db.rations) db.rations = [];
-      if (!db.rations.length) { el.innerHTML = '<p class="text-gray-500 py-6 text-center">لا توجد علائق محفوظة</p>'; return; }
-      el.innerHTML = '<table><thead><tr><th>الاسم</th><th>للفئة</th><th>المكونات</th><th>تكلفة/كجم</th><th>الإجمالي</th><th></th></tr></thead><tbody>' +
-        db.rations.map(r => '<tr><td class="font-bold">'+r.name+'</td><td>'+(STATUS_AR[r.forCategory]||r.forCategory)+'</td><td class="text-xs">'+(r.ingredients||[]).map(i=>i.name+' '+i.pct+'%').join(' + ')+'</td><td>'+r.costPerKg+'</td><td>'+r.totalCost+'</td><td><button class="btn btn-danger btn-sm" onclick="db.rations=db.rations.filter(x=>x.id!==\''+r.id+'\');saveDB();renderRations()">حذف</button></td></tr>').join('') + '</tbody></table>';
+      if (!db.rations.length) { el.innerHTML = '<p class="text-gray-500 py-6 text-center">لا توجد علائق — ابدأ بتحليل أول تركيبة</p>'; return; }
+      el.innerHTML = '<table><thead><tr><th>الاسم</th><th>الفئة</th><th>تكلفة/كجم</th><th>بروتين%</th><th>طاقة</th><th>تكلفة/وحدة بروتين</th><th>المكونات</th><th></th></tr></thead><tbody>' +
+        db.rations.map(r => '<tr><td class="font-bold">'+r.name+'</td><td>'+(STATUS_AR[r.forCategory]||r.forCategory)+'</td><td>'+r.costPerKg+'</td><td>'+(r.cpPct!=null?r.cpPct:'—')+'</td><td>'+(r.meVal||'—')+'</td><td>'+(r.costPerCP!=null?r.costPerCP:'—')+'</td><td class="text-xs">'+(r.ingredients||[]).map(i=>i.name+' '+i.pct+'%').join(' + ')+'</td><td><button class="btn btn-danger btn-sm" onclick="db.rations=db.rations.filter(x=>x.id!==\''+r.id+'\');saveDB();renderRations()">حذف</button></td></tr>').join('') + '</tbody></table>';
     }
     function saveWeaning() {
       const animalId = document.getElementById('we_animalId').value;
@@ -3198,6 +3367,7 @@
       </table>`;
       // Show vaccine alerts on dashboard
       if (typeof renderVaccineAlerts === 'function') renderVaccineAlerts();
+      if (typeof renderDecisionCenter === 'function') renderDecisionCenter();
       // Growth & milk charts
       if (typeof populateChartSelectors === 'function') {
         populateChartSelectors();
@@ -3456,6 +3626,391 @@
         }
       });
     }
+
+
+    // ==================== DECISION ENGINE + AI ====================
+    function buildFarmSnapshot() {
+      const animals = db.animals || [];
+      const active = animals.filter(a => a.status !== 'culled');
+      const byStatus = {};
+      active.forEach(a => { byStatus[a.status] = (byStatus[a.status]||0)+1; });
+      const milk30 = (db.milk||[]).filter(m => daysAgo(m.date) <= 30);
+      const totalMilk30 = milk30.reduce((s,m)=>s+(m.amount||0),0);
+      const exp30 = (db.expenses||[]).filter(e => daysAgo(e.date) <= 30).reduce((s,e)=>s+(e.amount||0),0);
+      const rev30 = (db.revenues||[]).filter(r => daysAgo(r.date) <= 30).reduce((s,r)=>s+(r.amount||0),0);
+      const feed30 = (db.dailyFeed||[]).filter(f => daysAgo(f.date) <= 30);
+      const feedCost30 = feed30.reduce((s,f)=>s+(f.cost||0),0);
+      const health30 = (db.health||[]).filter(h => daysAgo(h.date) <= 30);
+      const mort = db.mortality || [];
+      const mort30 = mort.filter(m => daysAgo(m.date) <= 30);
+      const vacAlerts = typeof getUpcomingVaccines === 'function' ? getUpcomingVaccines() : [];
+      const lowStock = (db.warehouse||[]).filter(i => i.minStock > 0 && i.qty <= i.minStock);
+      const rations = db.rations || [];
+      const avgRationCost = rations.length ? rations.reduce((s,r)=>s+(r.costPerKg||0),0)/rations.length : 0;
+      return {
+        totalAnimals: active.length,
+        byStatus,
+        milking: byStatus.milking || 0,
+        pregnant: byStatus.pregnant || 0,
+        suckling: (byStatus.suckling||0)+(byStatus.weaned||0),
+        totalMilk30: Math.round(totalMilk30*10)/10,
+        exp30, rev30, profit30: rev30 - exp30,
+        feedCost30, feedRecords30: feed30.length,
+        healthCases30: health30.length,
+        mortality30: mort30.length,
+        mortalityTotal: mort.length,
+        vaccineAlerts: vacAlerts.length,
+        overdueVaccines: vacAlerts.filter(v => v.overdue).length,
+        lowStockCount: lowStock.length,
+        lowStockItems: lowStock.map(i => i.name),
+        rationsCount: rations.length,
+        avgRationCost: Math.round(avgRationCost*100)/100,
+        weightsCount: (db.weights||[]).length,
+        trashCount: (db.trash||[]).length
+      };
+    }
+
+    function daysAgo(dateStr) {
+      if (!dateStr) return 9999;
+      const d = new Date(dateStr);
+      const now = new Date();
+      return Math.round((now - d) / (1000*60*60*24));
+    }
+
+    function generateDecisionInsights() {
+      const s = buildFarmSnapshot();
+      const insights = [];
+      // Critical
+      if (s.overdueVaccines > 0)
+        insights.push({ level: 'danger', area: 'صحة', title: 'تحصينات متأخرة', text: s.overdueVaccines + ' موعد تحصين متأخر — نفّذ فوراً من قسم التحصينات', action: 'vaccines' });
+      if (s.vaccineAlerts > 0 && s.overdueVaccines === 0)
+        insights.push({ level: 'warn', area: 'صحة', title: 'تحصينات قريبة', text: s.vaccineAlerts + ' تحصين خلال 15 يوماً', action: 'vaccines' });
+      if (s.lowStockCount > 0)
+        insights.push({ level: 'danger', area: 'مخزن', title: 'نفاد مخزون', text: 'أصناف قرب النفاد: ' + s.lowStockItems.join('، '), action: 'warehouse' });
+      if (s.mortality30 > 0)
+        insights.push({ level: 'danger', area: 'نفوق', title: 'نفوق حديث', text: s.mortality30 + ' حالة نفوق خلال 30 يوماً — راجع الأسباب المتكررة', action: 'mortality' });
+      if (s.healthCases30 >= 5)
+        insights.push({ level: 'warn', area: 'صحة', title: 'ضغط صحي', text: s.healthCases30 + ' حالة صحية مسجلة في 30 يوماً', action: 'health' });
+      // Economic
+      if (s.profit30 < 0)
+        insights.push({ level: 'danger', area: 'اقتصاد', title: 'خسارة شهرية', text: 'صافي 30 يوم سالب: ' + s.profit30.toLocaleString('ar-EG') + ' — راجع المصروفات والأعلاف', action: 'finance' });
+      else if (s.rev30 > 0)
+        insights.push({ level: 'ok', area: 'اقتصاد', title: 'ربحية موجبة', text: 'صافي 30 يوم: ' + s.profit30.toLocaleString('ar-EG'), action: 'finance' });
+      if (s.feedCost30 > 0 && s.exp30 > 0 && s.feedCost30 / s.exp30 > 0.6)
+        insights.push({ level: 'warn', area: 'تغذية', title: 'الأعلاف تسيطر على التكلفة', text: 'تكلفة الأعلاف ' + Math.round(s.feedCost30/s.exp30*100) + '% من المصروفات — حلّل العلائق', action: 'nutrition' });
+      if (s.rationsCount === 0)
+        insights.push({ level: 'info', area: 'تغذية', title: 'لا توجد علائق محللة', text: 'ابدأ بتحليل عليقة واحدة على الأقل لدعم القرار الاقتصادي', action: 'nutrition' });
+      // Production
+      if (s.milking > 0 && s.totalMilk30 === 0)
+        insights.push({ level: 'warn', area: 'إنتاج', title: 'حالبات بلا تسجيل حليب', text: s.milking + ' حالبة لكن لا إنتاج مسجل لـ 30 يوماً', action: 'milk' });
+      if (s.milking > 0 && s.totalMilk30 > 0) {
+        const perHead = s.totalMilk30 / s.milking / 30;
+        insights.push({ level: perHead < 5 ? 'warn' : 'ok', area: 'إنتاج', title: 'متوسط حليب تقريبي', text: perHead.toFixed(1) + ' كجم/رأس/يوم (تقديري من آخر 30 يوم)', action: 'milk' });
+      }
+      if (s.suckling > 0 && s.weightsCount < s.suckling)
+        insights.push({ level: 'info', area: 'نمو', title: 'متابعة أوزان الرضع', text: 'عدد الرضع أكبر من سجلات الأوزان — سجّل أوزاناً لبناء منحنى نمو', action: 'weights' });
+      if (s.totalAnimals === 0)
+        insights.push({ level: 'info', area: 'قطيع', title: 'ابدأ بإضافة حيوانات', text: 'لا توجد حيوانات نشطة — أضف أول حيوان لتشغيل التحليل', action: 'animals' });
+      // Priority sort
+      const order = { danger: 0, warn: 1, info: 2, ok: 3 };
+      insights.sort((a,b) => (order[a.level]||9) - (order[b.level]||9));
+      return { snapshot: s, insights };
+    }
+
+    function renderDecisionCenter() {
+      const el = document.getElementById('decisionCenter');
+      if (!el) return;
+      const { snapshot: s, insights } = generateDecisionInsights();
+      const top = insights.filter(i => i.level === 'danger' || i.level === 'warn').slice(0, 6);
+      const levelStyle = {
+        danger: 'border-red-400 bg-red-50',
+        warn: 'border-amber-400 bg-amber-50',
+        info: 'border-blue-300 bg-blue-50',
+        ok: 'border-green-300 bg-green-50'
+      };
+      const levelIcon = { danger: '🔴', warn: '⚠️', info: 'ℹ️', ok: '✅' };
+      el.innerHTML = `
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
+          <div class="stat-card card p-3"><p class="text-xs text-gray-500">صافي 30 يوم</p><p class="text-xl font-extrabold ${s.profit30>=0?'text-green-700':'text-red-600'}">${s.profit30.toLocaleString('ar-EG')}</p></div>
+          <div class="stat-card card p-3"><p class="text-xs text-gray-500">حليب 30 يوم</p><p class="text-xl font-extrabold text-teal-800">${s.totalMilk30} كجم</p></div>
+          <div class="stat-card card p-3"><p class="text-xs text-gray-500">تكلفة أعلاف</p><p class="text-xl font-extrabold text-amber-700">${s.feedCost30.toLocaleString('ar-EG')}</p></div>
+          <div class="stat-card card p-3"><p class="text-xs text-gray-500">تنبيهات عاجلة</p><p class="text-xl font-extrabold text-red-600">${insights.filter(i=>i.level==='danger').length}</p></div>
+          <div class="stat-card card p-3"><p class="text-xs text-gray-500">تحصينات قريبة</p><p class="text-xl font-extrabold text-amber-600">${s.vaccineAlerts}</p></div>
+        </div>
+        <div class="card p-4">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-bold">قرارات مقترحة الآن</h3>
+            <button class="btn btn-outline btn-sm" onclick="navigateTo('ai')">فتح مساعد AI</button>
+          </div>
+          ${top.length ? '<div class="space-y-2">' + top.map(i => `
+            <div class="flex flex-wrap justify-between items-center gap-2 p-3 rounded-xl border ${levelStyle[i.level]||''}">
+              <div><span class="font-bold">${levelIcon[i.level]||''} [${i.area}] ${i.title}</span>
+              <p class="text-sm text-gray-700 mt-0.5">${i.text}</p></div>
+              <button class="btn btn-primary btn-sm" onclick="navigateTo('${i.action}')">تنفيذ</button>
+            </div>`).join('') + '</div>'
+          : '<p class="text-sm text-green-700">✅ لا توجد تنبيهات حرجة — استمر في تسجيل البيانات يومياً</p>'}
+        </div>`;
+    }
+
+    function evaluateFarm() {
+      const { snapshot: s, insights } = generateDecisionInsights();
+      // Score dimensions 0-100
+      let health = 85, production = 70, economy = 70, nutrition = 65, dataQuality = 50;
+      if (s.overdueVaccines > 0) health -= Math.min(40, s.overdueVaccines * 12);
+      if (s.vaccineAlerts > 0) health -= Math.min(15, s.vaccineAlerts * 3);
+      if (s.mortality30 > 0) health -= Math.min(35, s.mortality30 * 10);
+      if (s.healthCases30 >= 8) health -= 15;
+      else if (s.healthCases30 >= 4) health -= 8;
+      if (s.milking > 0) {
+        const perHead = s.totalMilk30 / s.milking / 30;
+        if (s.totalMilk30 === 0) production -= 40;
+        else if (perHead < 3) production -= 25;
+        else if (perHead < 6) production -= 10;
+        else if (perHead >= 10) production += 10;
+      } else if (s.totalAnimals > 0) production -= 5;
+      if (s.suckling > 0 && s.weightsCount < s.suckling) production -= 10;
+      if (s.profit30 < 0) economy -= 30;
+      else if (s.profit30 > 0 && s.rev30 > 0) economy += 10;
+      if (s.exp30 > 0 && s.feedCost30 / s.exp30 > 0.65) economy -= 15;
+      if (s.lowStockCount > 0) nutrition -= Math.min(25, s.lowStockCount * 8);
+      if (s.rationsCount === 0) nutrition -= 20;
+      else if (s.rationsCount >= 2) nutrition += 10;
+      if (s.feedRecords30 < 5) nutrition -= 10;
+      // Data quality
+      let dq = 0;
+      if (s.totalAnimals > 0) dq += 20;
+      if (s.totalMilk30 > 0 || (db.milk||[]).length > 0) dq += 15;
+      if ((db.weights||[]).length > 0) dq += 15;
+      if ((db.dailyFeed||[]).length > 0) dq += 15;
+      if ((db.vaccines||[]).length > 0) dq += 10;
+      if ((db.expenses||[]).length > 0 || (db.revenues||[]).length > 0) dq += 15;
+      if (s.rationsCount > 0) dq += 10;
+      dataQuality = Math.min(100, dq);
+      health = Math.max(0, Math.min(100, health));
+      production = Math.max(0, Math.min(100, production));
+      economy = Math.max(0, Math.min(100, economy));
+      nutrition = Math.max(0, Math.min(100, nutrition));
+      const overall = Math.round((health * 0.25 + production * 0.25 + economy * 0.25 + nutrition * 0.15 + dataQuality * 0.10));
+      let grade = 'مقبول';
+      if (overall >= 85) grade = 'ممتاز';
+      else if (overall >= 70) grade = 'جيد';
+      else if (overall >= 55) grade = 'متوسط';
+      else if (overall >= 40) grade = 'ضعيف';
+      else grade = 'حرج';
+      return { s, insights, scores: { health, production, economy, nutrition, dataQuality, overall }, grade };
+    }
+
+    function buildSolutions(evalResult) {
+      const { s, insights, scores } = evalResult;
+      const solutions = [];
+      insights.filter(i => i.level === 'danger' || i.level === 'warn').forEach(i => {
+        let solution = '';
+        if (i.area === 'صحة' && i.title.includes('متأخر')) solution = 'افتح قسم التحصينات → نفّذ المواعيد المتأخرة اليوم → حدّد الموعد القادم لكل حيوان.';
+        else if (i.area === 'صحة') solution = 'راجع جدول التحصين الأسبوعي وسجّل كل جرعة فور التنفيذ.';
+        else if (i.area === 'مخزن') solution = 'افتح المخزن → اطلب/استلم الكميات الناقصة → ارفع الحد الأدنى للأصناف الحساسة.';
+        else if (i.area === 'نفوق') solution = 'راجع سجل النفوق حسب الفئة والسبب → عالج السبب المتكرر (تغذية/تحصين/إيواء) خلال أسبوع.';
+        else if (i.area === 'اقتصاد') solution = 'راجع أعلى بنود المصروفات والأعلاف → قارن العلائق → أخّر المصروف غير الضروري.';
+        else if (i.area === 'تغذية') solution = 'من «تحليل العلائق» احسب تكلفة وحدة البروتين واستبدل الخامة الأعلى تكلفة إن وُجد بديل.';
+        else if (i.area === 'إنتاج') solution = 'فعّل الإدخال السريع للحليب يومياً لكل حالبة وتابع الانحراف عن المتوسط.';
+        else if (i.area === 'نمو') solution = 'سجّل وزن الرضع أسبوعياً لبناء منحنى نمو واكتشف التأخر مبكراً.';
+        else solution = 'راجع القسم المرتبط واتخذ إجراءً خلال 48 ساعة.';
+        solutions.push({ problem: i.title + ' — ' + i.text, solution, area: i.area, action: i.action });
+      });
+      if (scores.dataQuality < 60) {
+        solutions.push({
+          problem: 'جودة البيانات منخفضة — التحليل أقل دقة',
+          solution: 'التزم بتسجيل يومي: حليب + أعلاف + أي حالة صحية. بعد أسبوعين يصبح التقييم أكثر موثوقية.',
+          area: 'بيانات', action: 'dashboard'
+        });
+      }
+      if (s.rationsCount < 2 && s.totalAnimals > 0) {
+        solutions.push({
+          problem: 'لا توجد مقارنة بين علائق',
+          solution: 'احفظ عليقتين على الأقل (حالية + بديل أرخص) وقارن تكلفة الكيلو ووحدة البروتين.',
+          area: 'تغذية', action: 'nutrition'
+        });
+      }
+      return solutions;
+    }
+
+    function localAIAnswer(question) {
+      const ev = evaluateFarm();
+      const { s, insights, scores, grade } = ev;
+      const solutions = buildSolutions(ev);
+      const q = (question || '').toLowerCase();
+      let lines = [];
+
+      // Always start with evaluation card
+      lines.push('══════════════════════════════════════');
+      lines.push('🏆 تقييم المزرعة الشامل');
+      lines.push('══════════════════════════════════════');
+      lines.push('التقييم العام: ' + scores.overall + ' / 100  ←  مستوى «' + grade + '»');
+      lines.push('');
+      lines.push('الصحة والوقاية:     ' + scores.health + '/100');
+      lines.push('الإنتاج والنمو:     ' + scores.production + '/100');
+      lines.push('الاقتصاد والربحية:  ' + scores.economy + '/100');
+      lines.push('التغذية والأعلاف:   ' + scores.nutrition + '/100');
+      lines.push('جودة البيانات:      ' + scores.dataQuality + '/100');
+      lines.push('');
+      lines.push('📌 الوضع الحالي:');
+      lines.push('• القطيع النشط: ' + s.totalAnimals + ' | حالبات: ' + s.milking + ' | عشار: ' + s.pregnant + ' | رضع: ' + s.suckling);
+      lines.push('• حليب 30 يوم: ' + s.totalMilk30 + ' كجم | صافي مالي: ' + s.profit30.toLocaleString('ar-EG'));
+      lines.push('• أعلاف 30 يوم: ' + s.feedCost30.toLocaleString('ar-EG') + ' | صحة: ' + s.healthCases30 + ' | نفوق: ' + s.mortality30 + ' | تحصين متأخر: ' + s.overdueVaccines);
+      lines.push('');
+
+      const wantRisk = q.includes('خطر') || q.includes('مخاطر') || q.includes('عاجل');
+      const wantFeed = q.includes('تغذ') || q.includes('علف') || q.includes('عليق') || q.includes('ربح');
+      const wantHealth = q.includes('صح') || q.includes('إنتاج') || q.includes('حليب') || q.includes('نمو');
+      const wantDecision = q.includes('قرار') || q.includes('أسبوع') || q.includes('حل') || q.includes('نصيح');
+      const wantEval = q.includes('تقييم') || q.includes('تقرير') || q.includes('أداء') || q.includes('كيف حال');
+
+      if (wantRisk || (!wantFeed && !wantHealth && !wantDecision && !wantEval && !q)) {
+        lines.push('🚨 المخاطر ذات الأولوية:');
+        const crit = insights.filter(i => i.level === 'danger' || i.level === 'warn');
+        if (!crit.length) lines.push('لا توجد مخاطر حرجة مسجلة.');
+        else crit.forEach((i, idx) => lines.push((idx+1) + '. [' + i.area + '] ' + i.title + ': ' + i.text));
+        lines.push('');
+      }
+      if (wantFeed) {
+        lines.push('🌾 تحليل التغذية والربحية:');
+        lines.push('• تكلفة الأعلاف 30 يوم: ' + s.feedCost30.toLocaleString('ar-EG'));
+        if (s.exp30 > 0) lines.push('• نسبة الأعلاف من المصروفات: ' + Math.round(s.feedCost30/Math.max(s.exp30,1)*100) + '%');
+        lines.push('• علائق محللة: ' + s.rationsCount + (s.avgRationCost ? ' | متوسط تكلفة/كجم: ' + s.avgRationCost : ''));
+        lines.push('• الحل: قارن العلائق حسب تكلفة وحدة البروتين وليس سعر الخامة فقط.');
+        lines.push('');
+      }
+      if (wantHealth) {
+        lines.push('🩺 الإنتاج والصحة:');
+        if (s.milking > 0) lines.push('• متوسط تقديري: ' + (s.totalMilk30/s.milking/30).toFixed(1) + ' كجم/حالبة/يوم');
+        lines.push('• حالات صحية 30 يوم: ' + s.healthCases30 + ' | نفوق: ' + s.mortality30);
+        lines.push('• تحصينات قريبة/متأخرة: ' + s.vaccineAlerts + ' / ' + s.overdueVaccines);
+        lines.push('');
+      }
+
+      // Solutions block - core value
+      lines.push('══════════════════════════════════════');
+      lines.push('💡 نصائح وحلول عملية');
+      lines.push('══════════════════════════════════════');
+      if (!solutions.length) {
+        lines.push('الوضع مستقر نسبياً. للحفاظ على المستوى:');
+        lines.push('1. سجّل الحليب والأوزان يومياً/أسبوعياً');
+        lines.push('2. راجع تكلفة العليقة شهرياً');
+        lines.push('3. لا تؤجل مواعيد التحصين');
+      } else {
+        solutions.slice(0, 8).forEach((sol, idx) => {
+          lines.push('');
+          lines.push((idx+1) + ') المشكلة: ' + sol.problem);
+          lines.push('   الحل: ' + sol.solution);
+        });
+      }
+
+      lines.push('');
+      lines.push('✅ قرارات مقترحة الآن:');
+      const decisions = insights.filter(i => i.level === 'danger' || i.level === 'warn').slice(0, 5);
+      if (!decisions.length) lines.push('• لا قرارات عاجلة — استمر في التسجيل اليومي');
+      else decisions.forEach((i, idx) => lines.push((idx+1) + '. ' + i.title + ' → من قسم «' + i.area + '»'));
+
+      lines.push('');
+      lines.push('— تحليل مبني على بيانات مزرعتك. المساعد يدعم القرار ولا يستبدل الطبيب البيطري أو أخصائي التغذية.');
+      return lines.join('\n');
+    }
+
+    async function askAI(preset) {
+      const qEl = document.getElementById('ai_question');
+      const question = preset || (qEl ? qEl.value.trim() : '');
+      if (preset && qEl) qEl.value = preset;
+      if (!question) { toast('اكتب سؤالاً أو اختر زرًا جاهزًا', 'error'); return; }
+      const ans = document.getElementById('aiAnswer');
+      if (ans) ans.textContent = 'جاري التحليل...';
+
+      const apiKey = localStorage.getItem('farm_ai_key') || '';
+      const apiUrl = localStorage.getItem('farm_ai_url') || 'https://api.openai.com/v1/chat/completions';
+      const model = localStorage.getItem('farm_ai_model') || 'gpt-4o-mini';
+
+      // Always compute local analysis first
+      const local = localAIAnswer(question);
+
+      if (!apiKey) {
+        if (ans) ans.textContent = local;
+        return;
+      }
+
+      try {
+        const snap = buildFarmSnapshot();
+        const system = 'أنت مستشار خبير في الإنتاج الحيواني والتغذية واقتصاد المزارع. أجب بالعربية بوضوح. قدّم: 1) تقييماً 2) تشخيص المشكلة 3) حلول عملية مرتبة 4) قرارات عاجلة. لا تستبدل الطبيب البيطري. اعتمد على البيانات المعطاة فقط.';
+        const userMsg = 'سؤال المستخدم: ' + question + '\n\nبيانات المزرعة:\n' + JSON.stringify(snap, null, 2) + '\n\nتحليل محلي أولي:\n' + local;
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'system', content: system }, { role: 'user', content: userMsg }],
+            temperature: 0.3
+          })
+        });
+        if (!res.ok) throw new Error('API ' + res.status);
+        const data = await res.json();
+        const content = data.choices && data.choices[0] && data.choices[0].message
+          ? data.choices[0].message.content
+          : local;
+        if (ans) ans.textContent = content;
+      } catch (e) {
+        if (ans) ans.textContent = local + '\n\n⚠ تعذر الاتصال بخدمة AI الخارجية (' + (e.message||'') + ') — تم عرض التحليل المحلي.';
+      }
+    }
+
+    function saveAiSettings() {
+      localStorage.setItem('farm_ai_key', document.getElementById('ai_apiKey').value.trim());
+      localStorage.setItem('farm_ai_url', document.getElementById('ai_apiUrl').value.trim() || 'https://api.openai.com/v1/chat/completions');
+      localStorage.setItem('farm_ai_model', document.getElementById('ai_model').value.trim() || 'gpt-4o-mini');
+      toast('تم حفظ إعدادات الذكاء الاصطناعي', 'success');
+    }
+    function loadAiSettings() {
+      const k = document.getElementById('ai_apiKey');
+      const u = document.getElementById('ai_apiUrl');
+      const m = document.getElementById('ai_model');
+      if (k) k.value = localStorage.getItem('farm_ai_key') || '';
+      if (u) u.value = localStorage.getItem('farm_ai_url') || 'https://api.openai.com/v1/chat/completions';
+      if (m) m.value = localStorage.getItem('farm_ai_model') || 'gpt-4o-mini';
+    }
+
+    function renderFullDecisionReport() {
+      const el = document.getElementById('aiFullReport');
+      if (!el) return;
+      const ev = evaluateFarm();
+      const { s, insights, scores, grade } = ev;
+      const solutions = buildSolutions(ev);
+      const bar = (v, color) => '<div class="flex items-center gap-2 mb-1"><div class="w-28 text-xs">' + color + '</div><div class="flex-1 bg-gray-100 rounded-full h-2"><div class="h-2 rounded-full" style="width:'+v+'%;background:#0f766e"></div></div><span class="text-xs font-bold w-8">'+v+'</span></div>';
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center gap-4 mb-4 p-4 rounded-xl ${scores.overall>=70?'bg-green-50':'bg-amber-50'}">
+          <div class="text-center"><p class="text-3xl font-extrabold text-teal-800">${scores.overall}</p><p class="text-xs text-gray-500">من 100</p></div>
+          <div><p class="font-bold text-lg">مستوى الأداء: ${grade}</p>
+          <p class="text-sm text-gray-600">قطيع ${s.totalAnimals} | حليب 30ي ${s.totalMilk30} كجم | صافي ${s.profit30.toLocaleString('ar-EG')}</p></div>
+        </div>
+        <div class="mb-4">
+          ${bar(scores.health,'الصحة')}
+          ${bar(scores.production,'الإنتاج')}
+          ${bar(scores.economy,'الاقتصاد')}
+          ${bar(scores.nutrition,'التغذية')}
+          ${bar(scores.dataQuality,'البيانات')}
+        </div>
+        <h4 class="font-bold mb-2">المشكلات والحلول</h4>
+        <div class="space-y-2 mb-4">
+          ${solutions.length ? solutions.slice(0,6).map((sol,i) => `
+            <div class="p-3 bg-white border rounded-lg">
+              <p class="text-sm font-bold text-red-700">${i+1}. ${sol.problem}</p>
+              <p class="text-sm text-teal-800 mt-1">💡 ${sol.solution}</p>
+              <button class="btn btn-primary btn-sm mt-2" onclick="navigateTo('${sol.action}')">تنفيذ</button>
+            </div>`).join('') : '<p class="text-sm text-green-700">لا مشكلات حرجة — استمر على نفس الإيقاع مع تحسين تسجيل البيانات</p>'}
+        </div>
+        <table class="w-full text-sm"><thead><tr><th>الأولوية</th><th>المجال</th><th>التنبيه</th></tr></thead>
+        <tbody>${insights.slice(0,12).map(i => `<tr>
+          <td>${i.level==='danger'?'عاجل':i.level==='warn'?'مهم':i.level==='ok'?'جيد':'معلومة'}</td>
+          <td>${i.area}</td><td>${i.title}: ${i.text}</td>
+        </tr>`).join('') || '<tr><td colspan="3" class="text-center text-gray-500">لا بيانات كافية</td></tr>'}
+        </tbody></table>`;
+    }
+
 
     // ==================== INIT ====================
     loadDB();
